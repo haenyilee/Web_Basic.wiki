@@ -1,8 +1,39 @@
 
 # DeptVO
+## dept테이블 컬럼에 맞게 객체 생성 & 캡슐화
+```java
+package com.sist.join;
+
+public class DeptVO {
+		private int deptno;
+		private String dname;
+		private String loc;
+		
+		public int getDeptno() {
+			return deptno;
+		}
+		public void setDeptno(int deptno) {
+			this.deptno = deptno;
+		}
+		public String getDname() {
+			return dname;
+		}
+		public void setDname(String dname) {
+			this.dname = dname;
+		}
+		public String getLoc() {
+			return loc;
+		}
+		public void setLoc(String loc) {
+			this.loc = loc;
+		}		
+}
+
+```
+
 
 # EmpVO
-## 1.컬럼명대로 객체생성 & 캡슐화
+## 1. emp 테이블 컬럼에 맞게 객체생성 & 캡슐화
 ```java
 package com.sist.join;
 
@@ -97,9 +128,17 @@ public class EmpVO {
 
 ```
 
-- ArrayList에 DeptVO의 정보, EmpVO의 정보를 따로따로 가져와서 담을 수 없어서, 하나의 VO에 모든 정보를 담아줘야함
-  - ArrayList의 형식 : public ArrayList<EmpVO>이므로, EmpVO와 DeptVO에서 각자 값을 가져와 하나의 ArrayList에 담을 수 없음
+- ArrayList에 DeptVO의 정보, EmpVO의 정보를 따로따로 가져와서 담을 수 없어서,  
+하나의 VO에 모든 정보를 담아줘야함
+  - ArrayList의 형식 : ```public ArrayList<EmpVO>```이므로,  
+EmpVO와 DeptVO에서 각자 값을 가져와 하나의 ArrayList에 담을 수 없음
 - class를 첨부해서 가져와야함
+- [new연산자와 메모리](https://steps-for-developer.tistory.com/entry/%EB%A9%94%EC%86%8C%EB%93%9C%EC%99%80-%EB%A9%94%EB%AA%A8%EB%A6%AC%EA%B5%AC%EC%A1%B0)
+- 힙메모리 : new 연산자로 만든 객체나 배열이 저장되는 메모리
+  - new할때마다 heap 메모리에 데이터크기만큼 새롭게 할당받고  
+해당 메모리의 주소를 받고 메모리주소가 해당변수에 저장된다.
+
+![](https://img1.daumcdn.net/thumb/R800x0/?scode=mtistory2&fname=https%3A%2F%2Ft1.daumcdn.net%2Fcfile%2Ftistory%2F99C5CB4D5BF2CCDC2F)
 
 # EmpDAO
 ## 1. 오라클 연결
@@ -254,3 +293,158 @@ public class EmpDAO {
 
 
 # EmpServlet
+[서블릿 이클립스에서 작성하는 방법](https://private.tistory.com/19)
+
+#### 서블릿이란?
+  - 서블릿은 자바 플랫폼에서 동적인 웹을 개발할 때 사용하는 기반 기술로 웹에서 JAVA 프로그래밍을 할 수 있습니다.
+  - 사용자에게 요청(Request)을 받아 요청한대로 처리해주는 (doGet() 또는 doPost()) 일을 처리한 후  
+처리 결과를 사용자에게 응답(Response) 해줍니다.
+
+
+
+#### 서블릿의 동작 과정
+
+ 1. 사용자의 URL 요청
+
+    - 어떤 사용자의 URL 요청이 서블릿 요청이라는 것을 웹 서버가 알기 위해서는  
+사전에 웹 서버 측에 URL과 서블릿 클래스를 미리 매핑시켜 놓은 배포서술자가 필요합니다.
+
+    - 배포서술자(DD - Deployment Descriptor) : 웹서버가 알 수 있도록 적어놓은 파일(web.xml)
+
+ 2. request, response 객체 설정
+
+    - 웹 컨테이너는 지금 받은 요청을 처리하기 위해  
+HTTP 요청을 처리하기 위한 Request 객체와  
+HTTP응답을 위한 Response 객체를 생성합니다.
+
+
+
+ 3. 서블릿 인스턴스와 스레드 생성
+    - request, response 객체가 생성된 뒤  
+사용자의 URL 요청이 어떤 서블릿 클래스를 필요로 하는지 배포서술자를 통해 알아냅니다. 
+
+    - 만일 그 클래스가 웹 컨테이너에서 한 번도 실행된 적이 없거나  
+현재 메모리에 생성된 인스턴스(프로세스)가 없다면  
+새로 인스턴스를 생성하고(메모리에 로드) init() 메서드를 실행하여 초기화 한 뒤 스레드를 하나 생성합니다.
+
+    - 이미 인스턴스가 존재할 경우에는  
+새로 인스턴스를 생성하지 않고 기존의 인스턴스에 새로운 스레드만 하나 생성합니다.  
+각 서블릿 인스턴스는 웹 컨테이너당 하나만 존재하기 때문에 init() 메서드는 각 서블릿 당 한번씩만 호출이 됩니다.
+
+
+
+  4. service() 메서드 호출과 서블릿 클래스 실행
+
+    - 스레드가 생성되면 각 스레드에서 service() 메서드가 호출됩니다.
+
+    - service() 메서드가 호출되면  
+HTTP요청 방식이 GET방식일 경우 서블릿 클래스의 doGet() 메서드가,  
+POST 방식일 경우 doPost() 메서드가  
+request, response 객체를 인자로 자동으로 호출됩니다.
+
+
+
+  5. 응답과 스레드의 소멸
+
+    - doGet() 또는 doPost() 메서드가 호출되어 사용자의 요청에 따른 동적인 웹페이지를 생성하면  
+그 결과물이 담긴 response객체를 웹 컨테이너가 HTTP응답(Response) 형태로 바꾸어 웹 서버로 전송하게 됩니다.  
+그리고 사용이 끝난 Request와 Response 객체를 소멸시키고 스레드를 종료합니다.
+
+
+
+
+
+#### 실행순서 정리
+
+- 클라이언트 
+1. URL 요청
+
+- 웹서버
+2. 요청된 서블릿 확인 후 컨테이너로 요청
+
+- 컨테이너 
+3. 컨테이너에서 request와 response 생성 후 web.xml(배포서술자)을 참조하여 해당 서블릿의 스레드 생성 후 service 메서드 호출
+
+4. service() 메서드에서는 요청 방식에 따라 doGet() 또는 doPost() 메서드 호출
+
+5. doGet() 또는 doPost() 메서드에서 응답 생성
+
+ 
+
+
+```java
+package com.sist.join;
+
+import java.io.*;
+import java.util.ArrayList;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+
+@WebServlet("/EmpServlet")
+public class EmpServlet extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+
+
+	// doGet함수는 run()함수? 쓰레드 함수로 동작...
+	//  doGet함수가 곧 쓰레드함수... 쓰레드니까 한사람당 하나씩 따로 있음
+	// doGet함수는 서비스하는 함수니까 이용자마다 따로 작동해야함
+	// 모든 이용자가 동일한 데이터를 가지고 있지만 따로 작동할 수 있도록....
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) 
+	throws ServletException, IOException {
+		
+		response.setContentType("text/html;charset=EUC-KR");
+		// 접속하는 사람마다  out이 다르기 때문에 
+		PrintWriter out=response.getWriter();
+		
+		EmpDAO dao=new EmpDAO();
+		
+		ArrayList<EmpVO> list = dao.empDeptJoinData();
+		out.println("<html>");
+		out.println("<body>");
+		out.println("<center>");
+		out.println("<h1>사원정보</h1>");
+		out.println("<table border=1 width=700>");
+		
+		out.println("<tr>");
+		out.println("<th>사번</th>");
+		out.println("<th>이름</th>");
+		out.println("<th>직위</th>");
+		out.println("<th>입사일</th>");
+		out.println("<th>급여</th>");
+		out.println("<th>부서번호</th>");	
+		
+		out.println("<th>부서명</th>");
+		out.println("<th>근무지</th>");
+		out.println("</tr>");
+		
+		
+		// 14개의 row에 대한 데이터 출력하기
+		for(EmpVO vo:list)
+		{
+			// EmpVO의 값
+			out.println("<tr>");
+			out.println("<th>"+vo.getEmpno()+"</th>");
+			out.println("<th>"+vo.getEname()+"</th>");
+			out.println("<th>"+vo.getJob()+"</th>");
+			out.println("<th>"+vo.getHiredate()+"</th>");
+			out.println("<th>"+vo.getSal()+"</th>");
+			out.println("<th>"+vo.getEmpno()+"</th>");
+			
+			// DeptVO의 값
+			out.println("<th>"+vo.getDvo().getDname()+"</th>");
+			out.println("<th>"+vo.getDvo().getLoc()+"</th>");
+			out.println("</tr>");
+		}
+			
+		out.println("</center>");
+		out.println("</body>");
+		out.println("</html>");
+	}
+}
+
+```
