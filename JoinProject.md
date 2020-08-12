@@ -128,8 +128,7 @@ public class EmpVO {
 
 ```
 
-- ArrayList에 DeptVO의 정보, EmpVO의 정보를 따로따로 가져와서 담을 수 없어서,  
-하나의 VO에 모든 정보를 담아줘야함
+- ArrayList에 DeptVO의 정보, EmpVO의 정보를 따로따로 가져와서 담을 수 없어서, 하나의 VO에 모든 정보를 담아줘야함
   - ArrayList의 형식 : ```public ArrayList<EmpVO>```이므로,  
 EmpVO와 DeptVO에서 각자 값을 가져와 하나의 ArrayList에 담을 수 없음
 - class를 첨부해서 가져와야함
@@ -413,7 +412,7 @@ public class EmpServlet extends HttpServlet {
 ## 3. 응답으로 내보낼 html스크립트 작성하기
 
 
-## 3.1 EmpDAO에서 생성했던 empDeptJoinData()를 새로운 list에 담기위해 메모리 공간 만들기
+#### 3.1 EmpDAO에서 생성했던 empDeptJoinData()를 새로운 list에 담기위해 메모리 공간 만들기
 ```java
 package com.sist.join;
 
@@ -430,8 +429,11 @@ public class EmpServlet extends HttpServlet {
 		// 응답할 문서 타입과 인코딩 방식을 지정한다.
 
 		// 응답 문서에 출력하기 위한 PrintWriter객체를 가지고 온다.
+
+		// new연산자로 새로운 EmpDAO 할당받고 메모리주소 저장하기
 		EmpDAO dao=new EmpDAO();
-		
+
+		// dao.empDeptJoinData()의 값들을 arraylist로 묶어주기	
 		ArrayList<EmpVO> list = dao.empDeptJoinData();
 
 	}
@@ -439,7 +441,7 @@ public class EmpServlet extends HttpServlet {
 
 ```
 
-## 3.2 list에 값 넣어주고 HTML스크립트 완성하기
+#### 3.2 list에 값 넣어주고 HTML스크립트 완성하기
 ```java
 package com.sist.join;
 
