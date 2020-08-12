@@ -184,5 +184,73 @@ public class EmpDAO {
 		return list;
 	}
 ```
+## 3. 쿼리 작성 & 전송
+```java
+package com.sist.join;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.util.ArrayList;
+
+public class EmpDAO {
+
+	// 연결 객체
+	// 쿼리 객체
+	// 오라클 주소 객체
+	// 드라이버 설치 메소드
+
+	// 오라클 연결 메소드	
+	// 오라클 연결 종료 메소드
+	
+	// EmpVO와 DeptVO의 객체를 담을 ArrayList 생성
+	public ArrayList<EmpVO> empDeptJoinData()
+	{
+		ArrayList<EmpVO> list=
+				new ArrayList<EmpVO>();
+		try {
+			getConnection();
+			
+			// 쿼리 작성
+			String sql="SELECT empno,ename,job,hiredate,sal,dname,loc "
+					+ "FROM emp,dept "
+					+ "WHERE emp.deptno=dept.deptno"; 
+					// 자바에서는 쿼리 맨 뒤에 ; 작성하면 오류남
+			
+			// 쿼리 전송
+			ps=conn.prepareStatement(sql);
+			
+			// 쿼리 전송 후 받은 결과데이터 rs 메모리에 받아두기
+			ResultSet rs = ps.executeQuery();
+			
+			// EmpVO는 한개에 대한 값만 저장하고 있으므로, 행의 갯수만큼 반복해서 각 행에 데이터 넣어주기
+			while(rs.next())
+			{
+				EmpVO vo=new EmpVO();
+				vo.setEmpno(rs.getInt(1));
+				vo.setEname(rs.getString(2));
+				vo.setJob(rs.getString(3));
+				vo.setHiredate(rs.getDate(4));
+				
+				// DeptVO의 객체들에 rs값 담아주기
+				vo.setSal(rs.getInt(5));
+				vo.getDvo().setDname(rs.getString(5));
+				vo.getDvo().setLoc(rs.getString(rs.getString(6)));
+				
+				// 리스트 vo에 값 추가
+				list.add(vo);				
+			}
+			
+			
+		} catch (Exception e) {
+			
+		} finally {
+			disConnection();
+		}
+		return list;
+		return list;
+	}
+```
+
 
 # EmpServlet
