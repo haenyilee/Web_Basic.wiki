@@ -252,3 +252,23 @@ public class BoardList extends HttpServlet {
 ```
 - 튜플, row 데이터 출력하기
 
+# BoardInsert
+- 글작성하는 페이지 만들기
+- 글 다 작성해서 완료 버튼 누르면  글목록 데이터에 추가되어야함
+- 화면은 글목록 페이지로 되돌아가야함
+
+# BoardDAO
+- 글쓰기 메소드 만들기
+
+//executequery와 차이점 : executeUpdate()은 autocommit!(insert,update,delete)
+			ps.executeUpdate();
+
+
+# BoardInsert
+		// DAO로 VO에 묶은 값들을 전달하면 => INSERT하라고 SQL문장 전송해서 => 데이터에 쌓으면됨
+		BoardDAO dao=new BoardDAO();
+		dao.boardInsert(vo);
+
+
+# BoardDAO
+- 글 상세보기 메서드 만들기
