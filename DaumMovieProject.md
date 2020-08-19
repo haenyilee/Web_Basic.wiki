@@ -65,7 +65,15 @@ CREATE TABLE daum_news(
 
 
 # 4. 웹에서 출력(Servlet)
-- 서버에서 클라이언트에게 데이터를 전송하는 과정은 다음과 같다.
-![](https://kouzie.github.io/assets/jsp/image16.png)
-- 클라이언트의 요청이 일어나면 jsp에서 만들어진 서블릿 객체가 out.print()메서드를 통해 버퍼에 출력할 값들을 저장한다.
+- 서버에서 클라이언트에게 데이터를 전송하는 과정은 다음과 같다.  
+
+![](https://kouzie.github.io/assets/jsp/image16.png)  
+ 
+
+- 클라이언트의 요청이 일어나면 jsp에서 만들어진 서블릿 객체가 out.print()메서드를 통해 버퍼에 출력할 값들을 저장한다.  
+
 ![](https://kouzie.github.io/assets/jsp/image15.png)
+
+- doGet함수는 톰캣이 호출함 
+  - 출력되는 내용은 html코드만 메모리에 저장됨
+  - 메모리의 html이 웹에서 출력되는 구조임
