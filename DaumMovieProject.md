@@ -14,7 +14,6 @@ CREATE TABLE table_name
     [제약조건],
 );
 ```
-## 1-1. Table 제작
 #### daum_movie : 영화 데이터
 ```
 CREATE TABLE daum_movie(
@@ -51,14 +50,22 @@ CREATE TABLE daum_reply(
 );
 ```
 
-
+#### daum_news : 뉴스 데이터
 ```
 CREATE TABLE daum_news(
-    
-    
-    
-
-
+    title VARCHAR2(1000) CONSTRAINT dn_title_nn NOT NULL,
+    poster VARCHAR2(1000) CONSTRAINT dn_poster_nn NOT NULL,
+    link VARCHAR2(1000) CONSTRAINT dn_link_nn NOT NULL,
+    content CLOB CONSTRAINT dn_content_nn NOT NULL,
+    author VARCHAR2(1000) CONSTRAINT dn_author_nn NOT NULL
 );
 ```
-# 3. 
+# 3. 데이터 수집
+- 
+
+
+# 4. 웹에서 출력(Servlet)
+- 서버에서 클라이언트에게 데이터를 전송하는 과정은 다음과 같다.
+![](https://kouzie.github.io/assets/jsp/image16.png)
+- 클라이언트의 요청이 일어나면 jsp에서 만들어진 서블릿 객체가 out.print()메서드를 통해 버퍼에 출력할 값들을 저장한다.
+![](https://kouzie.github.io/assets/jsp/image15.png)
