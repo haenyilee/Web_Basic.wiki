@@ -60,7 +60,7 @@ CREATE TABLE daum_news(
     author VARCHAR2(1000) CONSTRAINT dn_author_nn NOT NULL
 );
 ```
-# 3. 데이터 수집
+# 3. 수집한 데이터 테이블에 삽입
 - 
 
 
