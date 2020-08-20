@@ -33,6 +33,33 @@ CREATE TABLE daum_movie(
 );
 ```
 
+
+#### daum_news : 뉴스 데이터
+```
+CREATE TABLE daum_news(
+    title VARCHAR2(1000) CONSTRAINT dn_title_nn NOT NULL,
+    poster VARCHAR2(1000) CONSTRAINT dn_poster_nn NOT NULL,
+    link VARCHAR2(1000) CONSTRAINT dn_link_nn NOT NULL,
+    content CLOB CONSTRAINT dn_content_nn NOT NULL,
+    author VARCHAR2(1000) CONSTRAINT dn_author_nn NOT NULL
+);
+```
+
+
+#### member : 회원정보
+```
+CREATE TABLE member(
+    id VARCHAR2(20),
+    pwd VARCHAR2(10) CONSTRAINT member_pwd_nn NOT NULL,
+    CONSTRAINT member_id_pk PRIMARY KEY(id)
+);
+
+INSERT INTO member VALUES('hong','1234');
+INSERT INTO member VALUES('shim','1234');
+INSERT INTO member VALUES('kang','1234');
+COMMIT;
+```
+
 #### daum_reply : 댓글 데이터
 - MSG : 댓글
 - ID : 멤버 테이블에서 참조
@@ -48,18 +75,13 @@ CREATE TABLE daum_reply(
     CONSTRAINT dr_mno_fk FOREIGN KEY(mno)
     REFERENCES daum_movie(no)
 );
+
+INSERT INTO daum_reply VALUES(1,1,'hong','댓글 올리기',SYSDATE);
+INSERT INTO daum_reply VALUES(2,1,'shim','댓글 올리기',SYSDATE);
+COMMIT;
 ```
 
-#### daum_news : 뉴스 데이터
-```
-CREATE TABLE daum_news(
-    title VARCHAR2(1000) CONSTRAINT dn_title_nn NOT NULL,
-    poster VARCHAR2(1000) CONSTRAINT dn_poster_nn NOT NULL,
-    link VARCHAR2(1000) CONSTRAINT dn_link_nn NOT NULL,
-    content CLOB CONSTRAINT dn_content_nn NOT NULL,
-    author VARCHAR2(1000) CONSTRAINT dn_author_nn NOT NULL
-);
-```
+
 # 3. 수집한 데이터 테이블에 삽입
 - 
 
@@ -80,3 +102,4 @@ CREATE TABLE daum_news(
 
 - 아파치 웹서버 깔고 그 안에 톰캣을 깔아야....
   - 아파치 안깔고 톰캣만 깔면 테스트용 웹서버?
+
