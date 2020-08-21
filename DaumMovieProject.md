@@ -82,6 +82,20 @@ COMMIT;
 ```
 
 
+#### ChefVO
+```
+CREATE TABLE chef
+    poster VARCHAR2(),
+    chef VARCHAR2,
+    mem_cont1 VARCHAR2(),
+    mem_cont3 VARCHAR2(),
+    mem_cont7 VARCHAR2(),
+    mem_cont2 VARCHAR2(),
+
+
+```
+
+
 # 3. 수집한 데이터 테이블에 삽입
 - 
 
