@@ -84,15 +84,14 @@ COMMIT;
 
 #### ChefVO
 ```
-CREATE TABLE chef
-    poster VARCHAR2(),
-    chef VARCHAR2,
-    mem_cont1 VARCHAR2(),
-    mem_cont3 VARCHAR2(),
-    mem_cont7 VARCHAR2(),
-    mem_cont2 VARCHAR2(),
-
-
+CREATE TABLE chef(
+    poster VARCHAR2(260) CONSTRAINT chef_poster_nm NOT NULL,
+    chef VARCHAR2(100) CONSTRAINT chef_chef_nm NOT NULL,
+    mem_cont1 VARCHAR2(20),
+    mem_cont3 VARCHAR2(20),
+    mem_cont7 VARCHAR2(20),
+    mem_cont2 VARCHAR2(20)
+);
 ```
 
 
